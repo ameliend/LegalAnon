@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.DS_Store
+*.pyc
+evaluation-results.json
+.env
+.env.*
+!.env.example
+artifacts/*
+!artifacts/import-test.docx
+!artifacts/import-test.txt
+livrables/
