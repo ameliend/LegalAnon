@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LegalAnon — Votre dossier, sous votre contrôle</title><style>:root{--ink:#243e35;--muted:#75817b;--green:#204d3d;--line:#e4e6df;--paper:#fff;--bg:#f8f9f5;--mint:#edf3ed;--amber:#9a672b;--person:#e8e4f4;--address:#e5efde;--other:#f9e9d8;font-family:Arial,Helvetica,sans-serif;color:var(--ink);font-size:14px}*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,input,textarea,select{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #b17735;outline-offset:4px}button{border:0}a{color:inherit}button svg{width:18px}button{color:inherit}[hidden]{display:none!important}.rail{width:242px;position:fixed;inset:0 auto 0 0;background:#f0f2eb;border-right:1px solid #e0e5da;padding:34px 20px;display:flex;flex-direction:column}.brand{text-decoration:none;display:flex;align-items:center;gap:12px;font-size:23px;font-weight:600;letter-spacing:-.8px;margin-bottom:58px}.brandmark{background:var(--green);color:white;width:38px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:29px Georgia,serif}.brandmark span{color:#c3d391}.brand-sub{display:block;font-size:8px;font-weight:400;letter-spacing:0;margin-top:5px;color:#66776c}.rail-label,.eyebrow{font-size:9px;letter-spacing:1.55px;font-weight:700;color:#7a877a}.rail-label{margin:0 12px 14px}.nav{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;padding:14px 12px;border-radius:7px;margin-bottom:6px;color:#69796d;font-size:12px}.nav.active{color:var(--green);background:#e2e8dc;font-weight:600}.nav>span:first-child{font-size:20px;line-height:16px}.nav-dot{margin-left:auto;background:#547352;width:5px;height:5px;border-radius:50%}.rail-note{margin-top:auto;border:1px solid #dce2d4;border-radius:9px;padding:19px 16px}.rail-note .lock{display:block;font-size:26px;margin-bottom:16px}.rail-note strong{font-size:12px}.rail-note p{font-size:11px;line-height:1.8;color:#73806f;margin:10px 0 19px}.local-indicator{font-size:8px;letter-spacing:1.2px;font-weight:700}.local-indicator:before{content:'';display:inline-block;width:5px;height:5px;background:#56825c;border-radius:50%;margin-right:7px}.rail-bottom{display:flex;gap:10px;align-items:center;margin-top:26px;font-size:11px}.avatar{font-size:10px;padding:10px 8px;background:#dfe6d9;border-radius:50%;font-weight:600}.rail-bottom small{display:block;font-size:9px;margin-top:5px;color:#7d877a}.icon-btn{background:transparent;font-size:23px;padding:3px 8px;border-radius:4px}.rail-bottom button{margin-left:auto;color:#7c8b7b}main{margin-left:242px;padding:0 44px;max-width:1800px}.topbar{height:83px;display:flex;align-items:center;justify-content:space-between;font-size:10px;border-bottom:1px solid var(--line);gap:10px}.breadcrumb{color:#899388}.slash{margin:0 14px;color:#a6afa2}#headerName{display:inline-block;max-width:250px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}.local-pill{border:1px solid #dee5d9;border-radius:20px;padding:8px 11px;font-size:9px;white-space:nowrap}.local-pill span{display:inline-block;width:5px;height:5px;background:#4f7950;margin-right:6px;border-radius:50%}.intro{padding:39px 0 26px}.intro .eyebrow{color:#819173;font-size:9px;letter-spacing:1.9px}h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:40px;line-height:1.15;letter-spacing:-1.3px;margin:17px 0 14px}h1 em{font-weight:400;color:#75846b}.intro p{font-size:11px;color:#7d867b;margin:0}.steps{display:flex;align-items:center;max-width:650px;gap:18px;padding:5px 0 28px}.step{background:transparent;display:flex;align-items:center;gap:8px;font-size:10px;color:#8f978c;white-space:nowrap;padding:0}.step>span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid #dfe4d8;border-radius:50%;font-size:9px}.step.current{color:var(--green);font-weight:600}.step.current>span{background:var(--green);border-color:var(--green);color:white}.step-line{height:1px;background:#dfe4d9;flex:1;min-width:16px}.workspace-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:14px 0 17px}h2{font-size:14px;font-weight:600;margin:0 0 6px;letter-spacing:-.2px}.workspace-toolbar>div>span{font-size:10px;color:var(--muted)}.toolbar-actions{display:flex;gap:18px;align-items:center}.button{padding:11px 16px;border:1px solid transparent;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:10px;font-weight:600;min-height:37px}.primary{background:var(--green);color:white}.primary:hover:not(:disabled){background:#143c2d}.secondary{border-color:#dbe0d5;background:transparent}.secondary:hover:not(:disabled){background:#edf1e9}.text-btn{background:transparent;font-size:10px;padding:9px 0}.text-btn:hover{text-decoration:underline}.text-btn span{margin-left:9px}.editor-grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:22px;align-items:start}.document-card,.review-card,.result-card{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}.document-card{min-width:0}.document-top{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf0e9;padding:0 22px;gap:12px;font-size:10px}.document-top>span:first-child{display:flex;align-items:center;gap:11px;min-width:0}.document-top strong{font-size:10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-icon{font-size:9px;background:#edf1f8;color:#53709d;border:1px solid #dce5f2;padding:5px;border-radius:3px;font-weight:700}.document-state{color:#87907f;font-size:8px;white-space:nowrap}.dropzone{min-height:447px;padding:65px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#fbfcf8 0%,white 70%)}.dropzone.dragging{background:#e7efdf}.upload-art{font-size:37px;border:1px solid #dbe3d3;width:65px;height:74px;border-radius:5px 18px 5px 5px;display:grid;place-items:center;color:#71906a;background:#f5f8ee;margin-bottom:17px;transform:rotate(-5deg)}.dropzone h3{font:24px/1.3 Georgia,serif;font-weight:400;letter-spacing:-.5px;margin:0 0 14px}.dropzone p{color:#87907f;font-size:10px;line-height:1.9;margin:0 0 22px}.dropzone small{font-size:8px;color:#9aa190;margin-top:16px}.paper{font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:2.1;white-space:pre-wrap;overflow-wrap:anywhere;min-height:447px;max-height:660px;overflow-y:auto;padding:35px 38px;margin:0;color:#465147}.paper mark{border-radius:3px;padding:2px 0;background:var(--person);color:#40375c;border-bottom:1px solid #c8bee0;cursor:pointer}.paper mark[data-category="ADRESSE"],.paper mark[data-category="LIEU"]{background:var(--address);color:#4b613a;border-color:#c5d6b3}.paper mark[data-category="AGE"],.paper mark[data-category="DATE"]{background:var(--other);color:#885f2d;border-color:#ebd1af}.paper mark[data-category="EMAIL"],.paper mark[data-category="TELEPHONE"],.paper mark[data-category="IDENTIFIANT"]{background:#e1edf3;color:#395e72;border-color:#bed5df}.paper::selection,.paper *::selection{background:#b4cfb3}.document-bottom{min-height:38px;border-top:1px solid #edf0e9;display:flex;align-items:center;justify-content:space-between;padding:10px 19px;gap:12px;font-size:8px;color:#899181}.review-heading{padding:24px 21px 16px}.review-heading .eyebrow{font-size:8px;letter-spacing:1.3px}.review-heading h2{margin:12px 0 7px;font-size:13px;line-height:1.5}.review-heading h2>span{font-size:9px;display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;background:#f0f3eb;border-radius:50%;margin-left:5px}.review-heading p{font-size:10px;color:#899181;margin:0}.entity-list{max-height:320px;overflow:auto;min-height:135px}.empty-entities{text-align:center;padding:25px 20px;color:#84907d}.empty-entities>span{font-size:30px;font-weight:400;color:#b1bea5}.empty-entities p{font-size:11px;line-height:1.6;margin:11px 0}.empty-entities small{font-size:9px;line-height:1.6;color:#9ba38f}.entity-row{display:flex;gap:9px;padding:12px 19px;align-items:flex-start;border-bottom:1px solid #f1f3ed}.entity-row input{margin:3px 0;accent-color:var(--green)}.entity-content{flex:1;min-width:0}.entity-name{font-size:11px;overflow-wrap:anywhere}.entity-detail{display:flex;align-items:center;gap:6px;font-size:8px;color:#8a9282;margin-top:5px}.category-dot{width:5px;height:5px;border-radius:50%;background:#a390c4}.entity-detail .placeholder{font-family:monospace;font-size:8px}.entity-row .remove{padding:0 2px;background:transparent;font-size:15px;color:#929b8b}.manual-add{padding:14px 18px;border-top:1px solid var(--line)}.manual-add label{font-size:9px;color:#7c8774;display:block;margin-bottom:7px}.manual-add>div{display:flex;gap:6px}.manual-add input{min-width:0;width:100%;font-size:10px;border:1px solid #dee4d6;border-radius:4px;padding:8px 9px;background:white;color:var(--ink)}.manual-add .icon-btn{background:#edf2e7;font-size:18px}.manual-add select{margin-top:7px;width:100%;font-size:9px;border:0;background:transparent;color:#738169;padding:3px}.review-footer{background:#fafbf7;border-top:1px solid var(--line);padding:15px 18px}.review-footer>p{font-size:9px;color:#89917e;line-height:1.65;margin:0 0 14px}.review-footer p span{color:#7a896d;font-size:12px}.review-check{display:flex;gap:6px;align-items:flex-start;font-size:9px;line-height:1.6;margin-bottom:13px;color:#66765a}.review-check input{margin:0;accent-color:var(--green)}.wide{width:100%}.trust-row{display:flex;justify-content:space-between;gap:12px;margin:21px 0;font-size:8px;color:#919987}.trust-row b{font-size:12px;font-weight:400;margin-right:5px;color:#6e8363}footer{margin-top:32px;padding:20px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:8px;color:#9ba28f}footer a{margin-left:auto;text-decoration:none}.result-grid{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:24px}.result-card pre{min-height:380px;max-height:650px}.result-side{padding:22px;background:#eef2e7;border:1px solid #e2e7d9;border-radius:8px}.result-side h2{font:27px/1.2 Georgia,serif;margin:16px 0}.result-side p{font-size:11px;line-height:1.8;color:#728267}.result-side .button{margin-top:9px}.result-side hr{border:0;border-top:1px solid #dce3d3;margin:24px 0}.result-side h3{font-size:12px}.restore-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.restore-input,.restore-output{padding:24px}.restore-input label,.restore-output h3{display:block;font-size:12px;font-weight:600;margin:0 0 18px}.restore-input textarea{display:block;min-height:310px;resize:vertical;width:100%;border:1px solid var(--line);padding:14px;font:14px/1.7 Georgia,serif;margin-bottom:20px;color:var(--ink)}.restore-output pre{font:14px/1.9 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;min-height:310px}.restore-note{font-size:12px;color:#87682b}.toast{position:fixed;bottom:25px;left:calc(50% + 100px);transform:translateX(-50%);background:#243e35;color:white;border:1px solid #49634d;padding:15px 22px;border-radius:7px;box-shadow:0 6px 25px #0002;font-size:12px;max-width:75vw;z-index:10}.toast.error{background:#764438}dialog{border:1px solid #dbe3d1;border-radius:10px;max-width:450px;width:calc(100% - 32px);padding:28px;color:var(--ink)}dialog::backdrop{background:#1b352d66;backdrop-filter:blur(3px)}dialog h2{font:25px Georgia,serif;margin:18px 0}#selectedValue{background:#eee9f6;overflow-wrap:anywhere;padding:12px;border-radius:4px;font-size:14px}dialog label{font-size:11px;display:block;margin-bottom:7px}dialog select{width:100%;padding:10px;border:1px solid #d8dfce;background:white;color:var(--ink);border-radius:5px}.muted{color:#87927d;font-size:11px;line-height:1.7}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:25px}@media(min-width:1500px){main{padding:0 65px}.editor-grid{grid-template-columns:minmax(0,1fr) 340px}.paper{padding:40px 65px}.intro{padding-top:48px}h1{font-size:46px}.review-heading h2{font-size:15px}.entity-list{max-height:400px}.dropzone{min-height:520px}}@media(max-width:1100px){.rail{width:195px;padding:27px 14px}.brand{font-size:20px;gap:8px}.brand-sub{font-size:6px}.brandmark{width:33px;height:36px}main{margin-left:195px;padding:0 26px}.editor-grid{grid-template-columns:minmax(0,1fr) 272px;gap:15px}.paper{padding:25px;font-size:14px}.document-top{padding:0 15px}.toolbar-actions{gap:12px}.trust-row{flex-wrap:wrap;font-size:8px}}@media(max-width:850px){.rail{width:68px;padding:22px 12px;align-items:center}.brand{margin-bottom:40px}.brand>span:nth-child(2),.rail-label,.rail-note,.rail-bottom,.nav-dot{display:none}.nav{font-size:0;width:40px;height:42px;padding:12px}.nav>span:first-child{font-size:20px}.brandmark{width:36px}.nav.active .nav-dot{display:none}main{margin-left:68px;padding:0 22px}.editor-grid{grid-template-columns:minmax(0,1fr) 270px}h1{font-size:34px}.intro p{line-height:1.8}.toolbar-actions>.text-btn{max-width:95px;line-height:1.6}.result-grid{grid-template-columns:1fr 230px;gap:15px}.trust-row{line-height:1.7}}@media(max-width:690px){main{padding:0 17px}.topbar{height:63px;font-size:8px}.local-pill{font-size:0;padding:7px}.local-pill span{margin:0}.slash{margin:0 7px}#headerName{max-width:120px}.intro{padding-top:28px}.intro .eyebrow{font-size:7px;letter-spacing:1.2px}h1{font-size:30px;letter-spacing:-1px}.steps{gap:7px;padding-bottom:19px}.step{font-size:8px;gap:4px}.step>span{width:18px;height:18px;font-size:8px}.step-line{min-width:4px}.workspace-toolbar{align-items:flex-start;flex-direction:column;gap:13px}.workspace-toolbar h2{font-size:14px}.toolbar-actions{width:100%;justify-content:space-between}.editor-grid,.result-grid,.restore-grid{grid-template-columns:1fr}.document-top{padding:0 13px}.dropzone{min-height:350px;padding:30px 15px}.paper{min-height:350px;padding:24px 20px;font-size:14px;max-height:520px}.document-bottom{font-size:7px;padding:10px;line-height:1.5}.document-bottom span:last-child{display:none}.review-card{margin-top:2px}.review-heading{padding:20px}.entity-list{max-height:270px}.trust-row{gap:9px;flex-direction:column}.result-side{padding:22px}.result-side h2 br{display:none}footer{align-items:flex-start;flex-wrap:wrap;line-height:1.6}footer a{margin:0;width:100%}.toast{left:calc(50% + 25px);max-width:78vw;width:max-content;font-size:11px}.rail{width:57px;padding:22px 9px}main{margin-left:57px}.brandmark{width:33px}.nav{width:35px}.restore-input,.restore-output{padding:18px}}
+
+@media(max-width:850px){.rail-bottom{display:flex;margin-top:auto}.rail-bottom .avatar,.rail-bottom>span{display:none}.rail-bottom button{font-size:23px;margin:0;padding:8px}.rail-bottom small{display:none}}
+
+/* Word restoration */
+.restore-document-actions{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.restore-document-actions .text-btn{font-size:9px}
+.restore-downloads{padding:20px}
+.restore-downloads .button+.button{margin-top:10px}
+.restore-downloads .muted{margin:17px 0 0;font-size:10px;line-height:1.8}
+#restorePanel .review-footer p{margin:0;overflow-wrap:anywhere}
+.nav:not(.active) .nav-dot{display:none}
+.editor-grid.import-only{grid-template-columns:minmax(0,1fr)}
+@media(max-width:690px){.restore-downloads{padding:18px}.restore-document-actions{gap:9px}}
+</style></head>
+<body>
+<aside class="rail"><a class="brand" href="#" aria-label="LegalAnon, accueil"><span class="brandmark">L<span>·</span></span><span>LegalAnon<span class="brand-sub">L’IA commence par la confidentialité.</span></span></a><button class="nav active" id="workspaceNav"><span aria-hidden="true">▤</span> Pseudonymiser <span class="nav-dot"></span></button><button class="nav" id="restoreNav"><span aria-hidden="true">↶</span> Restaurer un texte</button><div class="rail-note"><span class="lock" aria-hidden="true">⌑</span><strong>Le dossier reste ici.</strong><p>Traitement sur votre ordinateur. Aucune connexion à une IA externe.</p><span class="local-indicator">SESSION LOCALE</span></div><div class="rail-bottom"><span class="avatar">LA</span><span>Votre espace local<small>Autonome · sans compte</small></span><button id="clearBtn" class="icon-btn" title="Effacer la session" aria-label="Effacer la session">↺</button></div></aside>
+<main>
+<section class="intro"><div class="eyebrow">VOTRE ASSISTANT DE CONFIDENTIALITÉ</div><h1>Le fond du dossier.<br><em>Sans les données sensibles.</em></h1><p>Préparez vos documents pour l’IA, en gardant la main sur ce qui en sort.</p></section>
+<nav id="workflowSteps" class="steps" aria-label="Étapes du traitement"><button class="step current" id="step1"><span>1</span>Importer & vérifier</button><div class="step-line"></div><button class="step" id="step2"><span>2</span>Pseudonymiser</button><div class="step-line"></div><button class="step" id="step3"><span>3</span>Restaurer</button></nav>
+<section id="workView"><div class="workspace-toolbar"><div><h2>Votre document</h2><span id="documentMeta">Importez un fichier Word pour commencer</span></div><div class="toolbar-actions"><button class="text-btn" id="reanalyzeBtn" hidden>↻ Réanalyser</button><button class="button secondary" id="newDocumentBtn" hidden><span aria-hidden="true">↻</span> Nouveau document</button></div><input id="fileInput" type="file" accept=".docx" hidden></div>
+<div class="editor-grid import-only" id="editorGrid"><section class="document-card"><div class="document-top"><span><span class="file-icon" aria-hidden="true">W</span><strong id="fileName">Aucun document importé</strong></span><span class="document-state" id="documentState">À importer</span></div><div id="dropzone" class="dropzone"><span class="upload-art" aria-hidden="true">↥</span><h3>Un dossier prêt pour l’IA.<br>En quelques gestes.</h3><p>Glissez votre document Word ici<br>ou choisissez un fichier sur votre ordinateur.</p><button class="button primary" id="emptyImportBtn">Choisir un document <span aria-hidden="true">↗</span></button><small>.docx · 12 Mo maximum · texte extrait sans mise en forme</small></div><div id="paper" class="paper" hidden tabindex="0" aria-label="Texte du document. Sélectionnez un mot ou un groupe de mots pour ajouter une entité."></div></section>
+<aside class="review-card" id="reviewPanel" hidden><div class="review-heading"><span class="eyebrow">REVUE DU DOCUMENT</span><h2>Les informations à protéger <span id="entityCount">0</span></h2><p>Une sélection, toutes les occurrences.</p></div><div class="entity-list" id="entityList"><div class="empty-entities"><span aria-hidden="true">◎</span><p>Les entités détectées<br>apparaîtront ici.</p><small>Vous pourrez les ajuster<br>ou en ajouter directement dans le texte.</small></div></div><div class="manual-add"><label for="manualValue">Ajouter manuellement un mot ou une expression</label><div><input id="manualValue" placeholder="Ex. : Marie Dupont" autocomplete="off"><button id="addManual" class="icon-btn" aria-label="Ajouter l’expression">+</button></div><select id="manualType" aria-label="Catégorie de l’entité"><option value="PERSONNE">Personne</option><option value="ADRESSE">Adresse</option><option value="AGE">Âge</option><option value="DATE">Date</option><option value="EMAIL">E-mail</option><option value="TELEPHONE">Téléphone</option><option value="MONTANT">Montant</option><option value="IDENTIFIANT">Identifiant</option><option value="IBAN">IBAN</option><option value="ORGANISATION">Organisation</option><option value="LIEU">Lieu</option><option value="AUTRE">Autre donnée</option></select></div><div class="review-footer"><p><span aria-hidden="true">ⓘ</span> La détection est une aide. Relisez le document pour repérer les données oubliées.</p><label class="review-check"><input type="checkbox" id="reviewCheck" disabled> J’ai vérifié le texte et les entités.</label><button class="button primary wide" id="previewBtn" disabled>Pseudonymiser le document <span aria-hidden="true">→</span></button></div></aside></div>
+</section>
+<section id="previewView" hidden><div class="workspace-toolbar"><div><h2>Texte pseudonymisé</h2><span>Relisez une dernière fois avant de partager.</span></div><button class="button secondary" id="backBtn">← Modifier les entités</button></div><div class="result-grid"><div class="result-card"><div class="document-top"><strong>Version à utiliser avec votre outil d’IA</strong><span class="document-state">Texte seul</span></div><pre id="previewText" class="paper"></pre></div><aside class="result-side"><span class="eyebrow">PRÊT POUR LA SUITE</span><h2>Vous décidez<br>de ce qui sort.</h2><p id="resultSummary"></p><p>Les pseudonymes remplacent les valeurs sélectionnées. Le contexte peut encore permettre une identification.</p><button class="button primary wide" id="copyBtn">Copier le texte</button><button class="button secondary wide" id="exportDocx">Télécharger en .docx</button><button class="button secondary wide" id="exportTxt">Télécharger en .txt</button><button class="text-btn" id="goRestore">Restaurer une réponse de l’IA →</button></aside></div></section>
+<section id="restoreView" hidden>
+<div class="workspace-toolbar"><div><h2>Votre document à restaurer</h2><span>Importez le Word contenant les pseudonymes du document initial.</span></div><button class="button secondary" id="restoreBack">← Retour au document</button></div>
+<div class="editor-grid import-only" id="restoreGrid">
+<section class="document-card"><div class="document-top"><span><span class="file-icon" aria-hidden="true">W</span><strong id="restoreFileName">Aucun document importé</strong></span><span class="restore-document-actions"><span class="document-state" id="restoreState">À importer</span><button class="text-btn" id="restoreReplaceBtn" aria-label="Remplacer le Word à restaurer" hidden>Remplacer</button></span></div>
+<div class="dropzone" id="restoreDropzone"><span class="upload-art" aria-hidden="true">↥</span><h3>Retrouvez les données<br>de votre dossier.</h3><p id="restoreImportHint">Glissez votre document Word ici<br>ou choisissez un fichier sur votre ordinateur.</p><button class="button primary" id="restoreImportBtn">Choisir un document <span aria-hidden="true">↗</span></button><input id="restoreFileInput" type="file" accept=".docx" hidden><small>.docx · 12 Mo maximum</small></div>
+<pre id="restoredText" class="paper" hidden tabindex="0" aria-label="Texte restauré"></pre>
+</section>
+<aside class="review-card" id="restorePanel" hidden><div class="review-heading"><span class="eyebrow">TEXTE RESTAURÉ</span><h2>Votre document est prêt</h2><p>Les valeurs du dossier ont été rétablies.</p></div><div class="restore-downloads"><button class="button primary wide" id="downloadRestored" disabled>Télécharger le Word restauré</button><button class="button secondary wide" id="copyRestored" disabled>Copier le texte restauré</button><p class="muted">Export du texte uniquement, sans la mise en page, les images ni les annexes du Word importé.</p></div><div class="review-footer"><p id="restoreNotice" role="status" aria-live="polite"></p></div></aside>
+</div>
+</section>
+<footer>LegalAnon <span>·</span> Prototype local de pseudonymisation <a href="https://cnb.avocat.fr/actualite/le-cnb-adopte-un-guide-sur-la-deontologie-et-l-intelligence-artificielle" target="_blank" rel="noreferrer">Cadre déontologique CNB ↗</a></footer>
+</main><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="selectionDialog"><form method="dialog"><span class="eyebrow">NOUVELLE ENTITÉ</span><h2>Protéger cette sélection</h2><p id="selectedValue"></p><label for="selectionType">Catégorie</label><select id="selectionType"><option value="PERSONNE">Personne</option><option value="ADRESSE">Adresse</option><option value="AGE">Âge</option><option value="MONTANT">Montant</option><option value="IDENTIFIANT">Identifiant</option><option value="IBAN">IBAN</option><option value="ORGANISATION">Organisation</option><option value="LIEU">Lieu</option><option value="AUTRE">Autre donnée</option></select><p class="muted">Toutes les occurrences exactes seront ajoutées, sans distinction de casse. Les variantes d’un nom doivent être ajoutées séparément.</p><div class="dialog-actions"><button class="button secondary" value="cancel">Annuler</button><button class="button primary" id="confirmSelection" value="confirm">Ajouter les occurrences</button></div></form></dialog>
+<script>const STANDALONE_RULES={"patterns": [["IDENTIFIANT", "\\bSIRET\\b\\s*(?:(?:n[°ºo]|numéro|numero)\\.?\\s*)?[:：=#-]?\\s*([0-9](?:[ \\t\\u00a0\\u202f]*[0-9]){13})(?![ \\t\\u00a0\\u202f]*[0-9])"], ["IDENTIFIANT", "\\bSIREN\\b\\s*(?:(?:n[°ºo]|numéro|numero)\\.?\\s*)?[:：=#-]?\\s*([0-9](?:[ \\t\\u00a0\\u202f]*[0-9]){8})(?![ \\t\\u00a0\\u202f]*[0-9])"], ["EMAIL", "[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}"], ["TELEPHONE", "(?<!\\w)(?:\\+33\\s?[1-9]|0[1-9])(?:[ .-]?\\d{2}){4}(?!\\w)"], ["IBAN", "\\bFR\\d{2}(?:[ ]?[A-Z0-9]){23}\\b"], ["IDENTIFIANT", "(?<!\\d)[12][ ]?\\d{2}[ ]?(?:0[1-9]|1[0-2])[ ]?\\d{2}[ ]?\\d{3}[ ]?\\d{3}[ ]?\\d{2}(?!\\d)"], ["ADRESSE", "\\b\\d{1,4}(?:\\s+(?:bis|ter))?[, ]+?(?:rue|avenue|boulevard|allée|chemin|place|impasse|route)\\s+[^\\n,;]+(?:,\\s*\\d{5}\\s+[^\\n,;.]+)?"], ["AGE", "\\b\\d{1,3}\\s+ans\\b"], ["DATE", "\\b\\d{1,2}[/-]\\d{1,2}[/-]\\d{4}\\b"], ["DATE", "\\bn[ée](?:e|\\(e\\))?[ \\t\\u00a0\\u202f]+le[ \\t\\u00a0\\u202f]*[:：]?[ \\t\\u00a0\\u202f]*(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)[ \\t\\u00a0\\u202f]+)?((?:0?[1-9]|[12][0-9]|3[01])(?:er|ᵉʳ)?[ \\t\\u00a0\\u202f]+(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)[ \\t\\u00a0\\u202f]+[0-9]{4})\\b"], ["DATE", "\\bn[ée](?:e|\\(e\\))?[ \\t\\u00a0\\u202f]+le[ \\t\\u00a0\\u202f]*[:：]?[ \\t\\u00a0\\u202f]*((?:0?[1-9]|[12][0-9]|3[01])[ \\t]*[./-][ \\t]*(?:0?[1-9]|1[0-2])[ \\t]*[./-][ \\t]*[0-9]{4})\\b"], ["IDENTIFIANT", "\\b(?:RG|Dossier|Référence)\\s*(?:n[°o]\\s*)?[:#]?\\s*([A-Z0-9][A-Z0-9/-]*\\d[A-Z0-9/-]*)\\b"], ["PERSONNE", "\\b(?:Madame|Monsieur|Mme|M\\.|Maître|Me)[ \\t\\u00a0\\u202f]+([A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ\\'-]+(?:[ -][A-ZÀ-ÖØ-Þ][A-Za-zÀ-ÖØ-öø-ÿ\\'-]+){1,3})"]], "excluded": ["Document", "valeur", "juridique", "dossier", "date", "contrat", "client", "cliente", "signature", "courriel", "coordonnées", "email", "téléphone", "le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "au", "aux", "ce", "cet", "cette", "ces", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs", "quel", "quelle", "quels", "quelles", "chaque", "quelque", "quelques", "plusieurs", "aucun", "aucune", "aucuns", "aucunes", "tout", "toute", "tous", "toutes", "tel", "telle", "tels", "telles", "certain", "certaine", "certains", "certaines", "nul", "nulle", "nuls", "nulles", "pouvoir", "pouvoirs", "notification", "notifications", "livrable", "livrables", "annexe", "annexes", "anomalie", "anomalies", "commande", "commandes", "prix", "recette", "recettes", "échéance", "échéances", "montant", "montants", "import", "imports", "euro", "euros", "dollar", "dollars", "eur", "usd", "cad", "aud", "livre", "livres", "sterling", "gbp", "yen", "yens", "jpy", "yuan", "yuans", "cny", "franc", "francs", "chf", "roupie", "roupies", "inr", "€", "$", "£", "¥", "₹", "₽", "₩", "₺", "₫", "siret", "siren", "rcs", "tva", "iban", "bic", "sas", "sasu", "sarl", "eurl", "sci", "scp", "selarl", "selas", "rgpd", "anagramme", "anagrammes", "acronyme", "acronymes", "pièce", "pièces", "suspension", "suspensions", "compte", "comptes", "ue", "support", "supports", "identité", "identités", "ht", "ttc", "hors", "taxes", "toutes taxes comprises", "livraison", "livraisons"], "fields": ["siret", "siren", "eur", "euro", "euros", "usd", "dollar", "dollars", "cad", "aud", "gbp", "chf", "jpy", "cny", "inr", "ht", "ttc", "tva", "hors taxes", "toutes taxes comprises", "€", "$", "£", "¥", "₹", "₽", "₩", "₺", "₫", "h.t.", "h.t", "t.t.c.", "t.t.c"], "forms": ["SA", "SAS", "SASU", "SARL", "EURL", "SCI", "SNC", "SCS", "SCA", "SCP", "SELARL", "SELAS", "SELASU", "SELURL", "SCOP", "SCIC", "SCEA", "GIE", "GEIE"]};
+/* Offline browser adapter. No network calls, storage or external libraries. */
+const LegalAnonStandalone=(()=>{
+  const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+  const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const LIMIT=40*1024*1024;
+  const esc=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const word='[\\p{L}\\p{N}_]';
+  const boundary=`(?:(?<!${word})(?=${word})|(?<=${word})(?!${word}))`;
+  const pythonRegex=pattern=>pattern.replace(/\\'/g,"'").replace(/\[\\w/g,'[\\p{L}\\p{N}_').replace(/\\w/g,word).replace(/\\b/g,boundary);
+  const normalize=value=>value.normalize('NFC').toLocaleLowerCase('fr').replace(/\be[-‐‑–]mail\b/g,'email');
+  const excluded=new Set(STANDALONE_RULES.excluded.map(normalize));
+  const fields=new Set(STANDALONE_RULES.fields.map(normalize));
+  const forms=new Set(STANDALONE_RULES.forms.map(normalize));
+  const generic=value=>{
+    if(excluded.has(normalize(value)))return true;
+    const words=normalize(value).match(/[\p{L}\p{N}_]+/gu)||[];
+    return words.length>0&&words.every(w=>excluded.has(w)||/^\p{L}$/u.test(w)||/^[a-z]\d{1,3}$/.test(w));
+  };
+  const formPattern=STANDALONE_RULES.forms.slice().sort((a,b)=>b.length-a.length).map(s=>[...s].join('\\.?')+'\\.?').join('|');
+  const formRE=new RegExp(`(?<!${word})(?:${formPattern})(?!${word})`,'gu');
+  const upper="[A-ZÀ-ÖØ-Þ0-9]+(?:['’&-][A-ZÀ-ÖØ-Þ0-9]+)*";
+  const run=upper+'(?:[ \\t\\u00a0\\u202f]+(?:&[ \\t\\u00a0\\u202f]+)?'+upper+'){0,7}';
+  function companyNames(text){
+    const out=[];
+    for(const form of text.matchAll(formRE)){
+      const start=text.lastIndexOf('\n',form.index)+1;
+      const next=text.indexOf('\n',form.index+form[0].length);
+      const before=text.slice(start,form.index),after=text.slice(form.index+form[0].length,next<0?text.length:next);
+      const left=before.match(new RegExp('('+run+')[ \\t,(«"]*$','u'));
+      const right=after.match(new RegExp('^[ \\t,:"«)]*('+run+')','u'));
+      const names=[];
+      for(const [side,match] of [['left',left],['right',right]]){
+        if(!match)continue;
+        let value=match[1];
+        if(side==='left')value=value.replace(/^(?:(?:LA|LE) +)?(?:SOCIÉTÉ|SOCIETE|ENTREPRISE|CLIENTE?|PRESTATAIRE) +/u,'');
+        if(/^(?:AU CAPITAL|DONT LE|AYANT SON|IMMATRICUL[ÉE])\b/u.test(value))continue;
+        const parts=[...value.matchAll(new RegExp(upper+'|&','gu'))];
+        const stops=parts.filter(p=>forms.has(normalize(p[0]))||fields.has(normalize(p[0]))||/^\d+$/.test(p[0]));
+        if(stops.length)value=side==='right'?value.slice(0,stops[0].index):value.slice(stops.at(-1).index+stops.at(-1)[0].length);
+        value=value.replace(/^[ &]+|[ &]+$/g,'');
+        if((value.match(/\p{L}/gu)||[]).length<2&&!(/\p{L}/u.test(value)&&/\d/.test(value)))continue;
+        names.push(value);
+      }
+      out.push(...names.filter(value=>!generic(value)||!names.some(other=>!generic(other))));
+    }
+    return out;
+  }
+  function detect(text){
+    const candidates=companyNames(text).map(value=>({value,category:'ORGANISATION'}));
+    for(const [category,pattern] of STANDALONE_RULES.patterns){
+      const re=new RegExp(pythonRegex(pattern),category==='PERSONNE'?'gmu':'gimu');
+      for(const match of text.matchAll(re)){
+        const value=(match[1]??match[0]).trim();
+        if(value&&!fields.has(normalize(value)))candidates.push({value,category});
+      }
+    }
+    const occupied=[],seen=new Set(),out=[];
+    // The shared interface accepts Python-style codepoint offsets.
+    const offsets=new Map();let cp=0,utf=0;
+    for(const char of text){offsets.set(utf,cp++);utf+=char.length;}offsets.set(utf,cp);
+    for(const item of candidates.sort((a,b)=>b.value.length-a.value.length)){
+      const key=normalize(item.value);if(seen.has(key))continue;seen.add(key);
+      const contextual=generic(item.value),spans=[];
+      const re=new RegExp(`(?<!${word})${esc(item.value)}(?!${word})`,'giu');
+      for(const match of text.matchAll(re)){
+        const a=match.index,b=a+match[0].length;
+        if(occupied.some(([x,y])=>a<y&&b>x))continue;
+        if(contextual){
+          const before=text.slice(Math.max(0,a-120),a).split('\n').at(-1);
+          const after=text.slice(b,b+80).split('\n')[0];
+          const cue=item.category==='ORGANISATION'&&(new RegExp(`(?:${formPattern})[ \\t,:«"(]*$`,'u').test(before)||new RegExp(`^[ \\t,"»)]*(?:${formPattern})(?!${word})`,'u').test(after));
+          if(!cue)continue;
+        }
+        occupied.push([a,b]);spans.push([offsets.get(a),offsets.get(b)]);
+      }
+      if(spans.length)out.push({...item,source:'Règle locale',spans,contextual,restricted:false});
+    }
+    return out.sort((a,b)=>a.spans[0][0]-b.spans[0][0]);
+  }
+  function crc32(bytes){
+    let crc=0xffffffff;
+    for(const byte of bytes){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+    return (crc^0xffffffff)>>>0;
+  }
+  function zip(parts){
+    const local=[],central=[];let offset=0,centralSize=0;
+    for(const [name,value] of Object.entries(parts)){
+      const filename=enc.encode(name),data=enc.encode(value),crc=crc32(data);
+      const h=new Uint8Array(30+filename.length),v=new DataView(h.buffer);
+      v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,filename.length,true);h.set(filename,30);
+      const c=new Uint8Array(46+filename.length),cv=new DataView(c.buffer);
+      cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,filename.length,true);cv.setUint32(42,offset,true);c.set(filename,46);
+      local.push(h,data);central.push(c);offset+=h.length+data.length;centralSize+=c.length;
+    }
+    const end=new Uint8Array(22),ev=new DataView(end.buffer);
+    ev.setUint32(0,0x06054b50,true);ev.setUint16(8,central.length,true);ev.setUint16(10,central.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);
+    return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  }
+  function docx(text){
+    const xml=value=>value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const body=text.split('\n').map(line=>'<w:p><w:r><w:t xml:space="preserve">'+xml(line)+'</w:t></w:r></w:p>').join('');
+    return zip({
+      '[Content_Types].xml':'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+      '_rels/.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+      'word/document.xml':'<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="'+W+'"><w:body>'+body+'</w:body></w:document>'
+    });
+  }
+  async function extract(buffer){
+    if(buffer.byteLength>12*1024*1024)throw Error('Le document dépasse la limite de 12 Mo.');
+    const bytes=new Uint8Array(buffer),v=new DataView(buffer);
+    const invalid=()=>{throw Error('Ce fichier ne contient pas de document Word valide.');};
+    let end=bytes.length-22;
+    while(end>=Math.max(0,bytes.length-65557)&&(v.getUint32(end,true)!==0x06054b50||end+22+v.getUint16(end+20,true)!==bytes.length))end--;
+    if(end<0||end<bytes.length-65557)invalid();
+    if(v.getUint16(end+4,true)||v.getUint16(end+6,true))invalid();
+    const count=v.getUint16(end+10,true);let pos=v.getUint32(end+16,true),total=0,main,extra=false;
+    if(count>2500)throw Error('Document trop volumineux une fois décompressé (40 Mo maximum).');
+    for(let i=0;i<count;i++){
+      if(pos+46>end||v.getUint32(pos,true)!==0x02014b50)invalid();
+      const flags=v.getUint16(pos+8,true),method=v.getUint16(pos+10,true),crc=v.getUint32(pos+16,true),packed=v.getUint32(pos+20,true),size=v.getUint32(pos+24,true);
+      const n=v.getUint16(pos+28,true),x=v.getUint16(pos+30,true),c=v.getUint16(pos+32,true),at=v.getUint32(pos+42,true);
+      if(pos+46+n+x+c>end)invalid();
+      const name=dec.decode(bytes.slice(pos+46,pos+46+n));total+=size;
+      if(total>LIMIT)throw Error('Document trop volumineux une fois décompressé (40 Mo maximum).');
+      if(/^word\/(header|footer|comments|footnotes|endnotes)/.test(name))extra=true;
+      if(name==='word/document.xml'){
+        if(main||flags&1||![0,8].includes(method)||at+30>pos||v.getUint32(at,true)!==0x04034b50)invalid();
+        const start=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true);
+        if(start+packed>pos)invalid();main={method,crc,size,data:bytes.slice(start,start+packed)};
+      }
+      pos+=46+n+x+c;
+    }
+    if(!main)invalid();
+    let data=main.data;
+    if(main.method===8){
+      let stream;
+      try{stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));}
+      catch{throw Error('Ce navigateur ne permet pas de lire ce Word. Ouvrez LegalAnon.html dans une version récente de Chrome, Edge ou Firefox.');}
+      const reader=stream.getReader(),chunks=[];let length=0;
+      try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>LIMIT||length>main.size){await reader.cancel();invalid();}chunks.push(value);}}
+      finally{reader.releaseLock();}
+      data=new Uint8Array(length);let off=0;for(const chunk of chunks){data.set(chunk,off);off+=chunk.length;}
+    }
+    if(data.length!==main.size||crc32(data)!==main.crc)invalid();
+    const source=dec.decode(data);
+    if(/<!DOCTYPE|<!ENTITY/i.test(source))invalid();
+    const doc=new DOMParser().parseFromString(source,'application/xml');
+    if(doc.getElementsByTagName('parsererror').length)invalid();
+    const paragraphs=[...doc.getElementsByTagNameNS(W,'p')].map(p=>{
+      let line='';for(const node of p.getElementsByTagNameNS(W,'*')){
+        if(node.localName==='t')line+=node.textContent;
+        else if(node.localName==='tab')line+='\t';
+        else if(node.localName==='br'||node.localName==='cr')line+='\n';
+      }return line;
+    });
+    const text=paragraphs.join('\n').trim();
+    if(!text)throw Error('Aucun texte exploitable. Les documents scannés nécessitent un OCR.');
+    return {text,extra};
+  }
+  async function api(path,body){
+    if(path==='/api/docx')return docx(body.text);
+    if(path==='/api/detect')return {entities:detect(body.text)};
+    if(path==='/api/import'||path==='/api/extract'){
+      const result=await extract(body);return path==='/api/import'?{...result,entities:detect(result.text)}:result;
+    }
+    throw Error('Action non prise en charge.');
+  }
+  return {api};
+})();
+
+'use strict';
+const $ = id => document.getElementById(id);
+const labels = {MONTANT:'Montant',IBAN:'IBAN',PERSONNE:'Personne',ADRESSE:'Adresse',AGE:'Âge',DATE:'Date',EMAIL:'E-mail',TELEPHONE:'Téléphone',IDENTIFIANT:'Identifiant',ORGANISATION:'Organisation',LIEU:'Lieu',AUTRE:'Autre'};
+let token='', text='', entities=[], counter=0, mapping=new Map(), filename='';
+let selectionValue='', version=0, busy=false, sourceExtra=false, toastTimer;
+let restoreFilename='', restoreInputText='', restoredOutput='', documentTag='';
+let statusRequest=null;
+const dismissedValues=new Set();
+
+function toast(message,error=false) {
+  $('toast').textContent=message;
+  $('toast').classList.toggle('error',error);
+  $('toast').hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('toast').hidden=true,error?8000:4000);
+}
+async function localFetch(path,options) {
+  try { return await fetch(path,options); }
+  catch { throw Error('Le moteur local est injoignable. Redémarrez-le puis réessayez, sans fermer cet onglet.'); }
+}
+async function refreshLocalStatus() {
+  if(typeof LegalAnonStandalone!=='undefined')return;
+  if(statusRequest) return statusRequest;
+  statusRequest=(async()=>{
+    const response=await localFetch('/api/status',{cache:'no-store'});
+    if(!response.ok) {
+      let result; try { result=await response.json(); } catch {}
+      throw Error(result?.error||'Le moteur local est indisponible. Réessayez sans fermer cet onglet.');
+    }
+    const status=await response.json();
+    token=status.token;
+  })();
+  try { await statusRequest; } finally { statusRequest=null; }
+}
+async function api(path,body,raw=false) {
+  if(typeof LegalAnonStandalone!=='undefined')return LegalAnonStandalone.api(path,body);
+  // A server restart rotates its token; refreshing here preserves the loaded document and mapping.
+  await refreshLocalStatus();
+  const requestBody=raw?body:JSON.stringify(body);
+  const send=()=>localFetch(path,{method:'POST',headers:{'X-LegalAnon-Token':token,...(!raw?{'Content-Type':'application/json'}:{})},body:requestBody});
+  let response=await send();
+  // Handle a restart between the status request and the document request. Retry only once.
+  if(response.status===403) {
+    await refreshLocalStatus();
+    response=await send();
+  }
+  if(!response.ok) {
+    let result; try { result=await response.json(); } catch {}
+    throw Error(result?.error||'Le serveur local est indisponible.');
+  }
+  return path==='/api/docx'?response.blob():response.json();
+}
+const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function matches(value) {
+  return [...text.matchAll(new RegExp('(?<![\\p{L}\\p{N}_])'+escapeRegex(value)+'(?![\\p{L}\\p{N}_])','giu'))].map(m=>({start:m.index,end:m.index+m[0].length,original:m[0]}));
+}
+function entityMatches(entity) {
+  if(entity.autoSpans) return entity.autoSpans.map(span=>({...span,original:text.slice(span.start,span.end)})).filter(match=>match.original.toLocaleLowerCase('fr')===entity.value.toLocaleLowerCase('fr'));
+  return matches(entity.value);
+}
+function ranges() {
+  const occupied=[],out=[];
+  for(const entity of [...entities].filter(e=>e.enabled).sort((a,b)=>b.value.length-a.value.length)) {
+    for(const match of entityMatches(entity)) {
+      if(occupied.some(r=>match.start<r.end&&match.end>r.start)) continue;
+      const item={...match,entity}; occupied.push(item); out.push(item);
+    }
+  }
+  return out.sort((a,b)=>a.start-b.start);
+}
+function nextPlaceholder(category) {
+  let value;
+  do { value=`[${category}_${documentTag?documentTag+'_':''}${String(++counter).padStart(2,'0')}]`; }
+  while(text.includes(value)||mapping.has(value)||entities.some(e=>e.placeholder===value));
+  return value;
+}
+function renderRestore() {
+  const ready=!!restoredOutput;
+  $('restoreGrid').classList.toggle('import-only',!ready);
+  $('restoreDropzone').hidden=ready;
+  $('restoredText').hidden=!ready;
+  $('restoredText').textContent=restoredOutput;
+  $('restorePanel').hidden=!ready;
+  $('restoreReplaceBtn').hidden=!ready;
+  $('restoreFileName').textContent=restoreFilename||'Aucun document importé';
+  $('restoreState').textContent=busy?'Traitement local…':ready?'Restauré':'À importer';
+  $('restoreImportBtn').disabled=!mapping.size||busy;
+  $('restoreReplaceBtn').disabled=!mapping.size||busy;
+  $('copyRestored').disabled=!ready;
+  $('downloadRestored').disabled=!ready;
+  $('restoreImportHint').textContent=mapping.size?'Glissez votre document Word ici ou choisissez un fichier sur votre ordinateur.':'Pseudonymisez d’abord votre document initial pour pouvoir restaurer ses données.';
+}
+function clearRestored() {
+  restoreFilename=''; restoreInputText=''; restoredOutput='';
+  $('restoreNotice').textContent='';
+  renderRestore();
+}
+function invalidate() {
+  // Retain already issued pseudonyms: an older AI response must remain restorable.
+  $('reviewCheck').checked=false;
+  $('previewText').textContent='';
+  clearRestored();
+}
+function addEntity(value,category='PERSONNE',source='Ajout manuel',renderNow=true,autoSpans=null) {
+  value=value.trim(); if(!value||!text) return false;
+  if(renderNow) dismissedValues.delete(value.toLocaleLowerCase('fr'));
+  const existing=entities.find(e=>e.value.toLocaleLowerCase('fr')===value.toLocaleLowerCase('fr'));
+  if(existing) {
+    existing.enabled=true;
+    if(renderNow) {existing.autoSpans=null;existing.source='Ajout manuel';}
+    if(renderNow) { invalidate(); render(); toast('Cette expression figure déjà dans la liste.'); }
+    return true;
+  }
+  if(!autoSpans?.length&&!matches(value).length) { if(renderNow) toast('Cette expression exacte est absente du document.',true); return false; }
+  entities.push({id:++version,value,category,source,enabled:true,autoSpans,placeholder:nextPlaceholder(category)});
+  if(renderNow) { invalidate(); render(); toast('Toutes les occurrences de l’expression ont été ajoutées.'); }
+  return true;
+}
+function renderPaper() {
+  const fragment=document.createDocumentFragment(); let position=0;
+  for(const range of ranges()) {
+    fragment.append(document.createTextNode(text.slice(position,range.start)));
+    const mark=document.createElement('mark');
+    mark.dataset.category=range.entity.category; mark.dataset.entity=range.entity.id;
+    mark.title=`${labels[range.entity.category]} · ${range.entity.placeholder}`;
+    mark.textContent=text.slice(range.start,range.end); fragment.append(mark); position=range.end;
+  }
+  fragment.append(document.createTextNode(text.slice(position))); $('paper').replaceChildren(fragment);
+}
+function render() {
+  const active=ranges();
+  $('dropzone').hidden=!!text; $('paper').hidden=!text;
+  $('editorGrid').classList.toggle('import-only',!text);
+  $('reviewPanel').hidden=!text;
+  $('fileName').textContent=filename||'Aucun document importé';
+  $('documentState').textContent=text?'Revue en cours':'À importer';
+  $('documentMeta').textContent=text?`${active.length} occurrences sélectionnées · ${sourceExtra?'Éléments annexes exclus : vérifier le Word source':'Sélectionnez un mot ou une expression dans le texte'}`:'Importez un fichier Word pour commencer';
+  $('entityCount').textContent=entities.filter(e=>e.enabled).length;
+  $('reviewCheck').disabled=!text; $('previewBtn').disabled=!text||!$('reviewCheck').checked;
+  $('reanalyzeBtn').hidden=!text;
+  $('newDocumentBtn').hidden=!text;
+  renderRestore();
+  renderPaper(); renderEntities();
+}
+function renderEntities() {
+  if(!entities.length) {
+    $('entityList').innerHTML='<div class="empty-entities"><span aria-hidden="true">◎</span><p>Aucune entité dans la liste.</p><small>Sélectionnez une expression dans le texte<br>ou ajoutez-la avec le champ ci-dessous.</small></div>';
+    return;
+  }
+  const fragment=document.createDocumentFragment();
+  for(const entity of entities) {
+    const row=document.createElement('div'); row.className='entity-row';
+    const check=document.createElement('input'); check.type='checkbox'; check.checked=entity.enabled;
+    check.setAttribute('aria-label',`Protéger ${entity.value}`);
+    check.onchange=()=>{entity.enabled=check.checked;invalidate();render();};
+    const content=document.createElement('div'); content.className='entity-content';
+    const name=document.createElement('div'); name.className='entity-name'; name.textContent=entity.value;
+    const detail=document.createElement('div'); detail.className='entity-detail';
+    detail.textContent=`${labels[entity.category]} · ${entityMatches(entity).length} occ.`; detail.title=entity.source;
+    const placeholder=document.createElement('div'); placeholder.className='entity-detail placeholder'; placeholder.textContent=entity.placeholder;
+    content.append(name,detail,placeholder);
+    const remove=document.createElement('button'); remove.className='remove'; remove.textContent='×'; remove.setAttribute('aria-label',`Retirer ${entity.value}`);
+    remove.onclick=()=>{dismissedValues.add(entity.value.toLocaleLowerCase('fr'));entities=entities.filter(e=>e!==entity);invalidate();render();};
+    row.append(check,content,remove); fragment.append(row);
+  }
+  $('entityList').replaceChildren(fragment);
+}
+function setView(view) {
+  for(const [key,id] of [['work','workView'],['preview','previewView'],['restore','restoreView']]) $(id).hidden=key!==view;
+  ['step1','step2','step3'].forEach((id,index)=>{
+    const active=['work','preview','restore'][index]===view; $(id).classList.toggle('current',active);
+    if(active) $(id).setAttribute('aria-current','step'); else $(id).removeAttribute('aria-current');
+  });
+  $('workspaceNav').classList.toggle('active',view==='work'||view==='preview');
+  $('restoreNav').classList.toggle('active',view==='restore');
+}
+function pseudonymize() {
+  if(!text||!$('reviewCheck').checked) { toast('Vérifiez le document et cochez la confirmation de revue.',true); return; }
+  let output='',position=0;
+  for(const range of ranges()) {
+    let placeholder=range.entity.placeholder;
+    if(mapping.has(placeholder)&&mapping.get(placeholder)!==range.original) {
+      placeholder=[...mapping].find(([key,value])=>key.startsWith('['+range.entity.category+'_')&&value===range.original)?.[0]||nextPlaceholder(range.entity.category);
+    }
+    mapping.set(placeholder,range.original);
+    output+=text.slice(position,range.start)+placeholder; position=range.end;
+  }
+  output+=text.slice(position); $('previewText').textContent=output;
+  $('resultSummary').textContent=`${ranges().length} occurrences remplacées. ${mapping.size} pseudonymes conservés dans la table, y compris ceux des versions précédentes.`;
+  clearRestored(); setView('preview');
+}
+async function loadDocument(newText,newEntities,name,extra=false) {
+  text=newText; filename=name; sourceExtra=extra; entities=[]; counter=0; mapping.clear(); documentTag=crypto.randomUUID().replaceAll('-','').slice(0,8).toUpperCase();
+  dismissedValues.clear();
+  invalidate();
+  // Python uses Unicode code-point offsets; DOM selections use UTF-16 offsets.
+  const offsets=[];let offset=0;
+  for(const character of text){offsets.push(offset);offset+=character.length;}offsets.push(offset);
+  for(const entity of newEntities) {
+    const autoSpans=entity.contextual||entity.restricted?entity.spans.map(([a,b])=>({start:offsets[a],end:offsets[b]})):null;
+    addEntity(entity.value,entity.category,entity.source,false,autoSpans);
+  }
+  setView('work'); render();
+  if(extra) toast('En-têtes, pieds de page, commentaires et notes ne sont pas importés. Vérifiez le fichier source.',true);
+}
+async function runBusy(action) {
+  if(busy) return; busy=true;
+  const buttons=['emptyImportBtn','clearBtn','newDocumentBtn','reanalyzeBtn','restoreImportBtn','restoreReplaceBtn','workspaceNav','restoreNav','step1','step2','step3','previewBtn'];
+  buttons.forEach(id=>$(id).disabled=true); $('documentState').textContent='Traitement local…';
+  try { await action(); } catch(error) { toast(error.message,true); }
+  finally {
+    busy=false; buttons.forEach(id=>$(id).disabled=false);
+    $('previewBtn').disabled=!text||!$('reviewCheck').checked; renderRestore(); $('documentState').textContent=text?'Revue en cours':'À importer';
+  }
+}
+async function reanalyze() {
+  if(busy||!text)return;
+  await runBusy(async()=>{
+    const result=await api('/api/detect',{text});
+    const previous=new Map(entities.map(entity=>[entity.value.toLocaleLowerCase('fr'),entity]));
+    const manual=entities.filter(entity=>entity.source==='Ajout manuel');
+    const manualKeys=new Set(manual.map(entity=>entity.value.toLocaleLowerCase('fr')));
+    const offsets=[];let offset=0;
+    for(const character of text){offsets.push(offset);offset+=character.length;}offsets.push(offset);
+    const refreshed=[...manual];
+    for(const detected of result.entities) {
+      const key=detected.value.toLocaleLowerCase('fr');
+      if(manualKeys.has(key)||dismissedValues.has(key))continue;
+      const old=previous.get(key);
+      const autoSpans=detected.contextual||detected.restricted?detected.spans.map(([a,b])=>({start:offsets[a],end:offsets[b]})):null;
+      refreshed.push({id:old?.id??++version,value:detected.value,category:detected.category,source:detected.source,autoSpans,
+        enabled:old?.enabled??true,placeholder:old&&old.category===detected.category?old.placeholder:nextPlaceholder(detected.category)});
+    }
+    entities=refreshed;
+    $('reviewCheck').checked=false;$('previewText').textContent='';
+    // Keep already issued pseudonyms and the imported/restored response untouched.
+    render();toast('Analyse actualisée. Vos ajouts manuels et la table de correspondance sont conservés.');
+  });
+}
+function validFile(file) {
+  if(!file) return false;
+  if(!/\.docx$/i.test(file.name)) {toast('Seuls les fichiers .docx sont pris en charge.',true);return false;}
+  if(file.size>12*1024*1024) {toast('Le document dépasse la limite de 12 Mo.',true);return false;}
+  return true;
+}
+async function importFile(file) {
+  if(busy||!validFile(file)) return;
+  if(text&&!confirm('Remplacer le document initial et effacer sa table de correspondance ?')) return;
+  await runBusy(async()=>{const result=await api('/api/import',await file.arrayBuffer(),true);await loadDocument(result.text,result.entities,file.name,result.extra);});
+}
+async function importRestoreFile(file) {
+  if(busy||!validFile(file)) return;
+  if(!mapping.size) {toast('Pseudonymisez le document initial avant d’importer un Word à restaurer.',true);return;}
+  if(restoreInputText&&!confirm('Remplacer le texte à restaurer ? La table du document source sera conservée.')) return;
+  await runBusy(async()=>{
+    const result=await api('/api/extract',await file.arrayBuffer(),true);
+    clearRestored(); restoreInputText=result.text; restoreFilename=file.name;
+    restoreText();
+    if(result.extra) toast('Texte principal restauré uniquement. En-têtes, pieds de page, commentaires et notes exclus de l’import et de l’export.',true);
+    else toast('Word importé et texte restauré. La table source est conservée.');
+  });
+}
+function restoreText() {
+  const input=restoreInputText;
+  if(!mapping.size) {toast('Aucune table de correspondance pour ce document.',true);return;}
+  if(!input.trim()) {toast('Importez un Word à restaurer.',true);return;}
+  let count=0;
+  const keys=[...mapping.keys()].sort((a,b)=>b.length-a.length);
+  restoredOutput=input.replace(new RegExp(keys.map(escapeRegex).join('|'),'g'),value=>{count++;return mapping.get(value);});
+  const unknown=[...new Set((input.match(/\[[A-Z][A-Z0-9_]*_\d+\]/g)||[]).filter(value=>!mapping.has(value)))];
+  renderRestore();
+  $('restorePanel').querySelector('.review-heading p').textContent=count?'Les valeurs du dossier ont été rétablies.':'Aucun pseudonyme reconnu dans ce fichier.';
+  $('restoreNotice').textContent=`${count} occurrences restaurées. ${unknown.length?'Pseudonymes non reconnus : '+unknown.join(', ')+'. Vérifiez les valeurs manuellement.':'Vérifiez le résultat et les éventuels pseudonymes modifiés par l’IA.'}`;
+
+}
+function download(blob,name) {
+  const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+async function copy(value) {
+  try {await navigator.clipboard.writeText(value);toast('Texte copié.');}
+  catch {toast('Copie indisponible : sélectionnez et copiez le texte manuellement.',true);}
+}
+function openRestore() {
+  if(!mapping.size&&text) {toast('Générez d’abord la version pseudonymisée.',true);return;}
+  setView('restore'); renderRestore();
+}
+
+// Text review, import/export and navigation.
+function selectedText() {
+  const selection=window.getSelection();
+  if(!selection||selection.isCollapsed||!$('paper').contains(selection.anchorNode)||!$('paper').contains(selection.focusNode))return '';
+  return selection.toString().trim();
+}
+function proposeSelection(value) {
+  if(!value)return;if(value.length>1000){toast('Sélectionnez au maximum 1 000 caractères à la fois.',true);return;}
+  selectionValue=value;$('selectedValue').textContent=value;$('selectionDialog').showModal();
+}
+$('paper').addEventListener('mouseup',event=>{
+  const selected=selectedText();if(selected){proposeSelection(selected);return;}
+  if(event.target.tagName==='MARK') {
+    const e=entities.find(e=>e.id===Number(event.target.dataset.entity));
+    if(e){$('manualValue').value=e.value;$('manualType').value=e.category;$('manualValue').focus();}return;
+  }
+  const range=document.caretRangeFromPoint?.(event.clientX,event.clientY);if(!range||range.startContainer.nodeType!==Node.TEXT_NODE)return;
+  const node=range.startContainer,index=range.startOffset;
+  const word=[...new Intl.Segmenter('fr',{granularity:'word'}).segment(node.textContent)].find(s=>s.isWordLike&&index>=s.index&&index<s.index+s.segment.length);
+  if(word)proposeSelection(word.segment);
+});
+$('paper').addEventListener('keyup',event=>{if(event.key==='Enter'){const value=selectedText();if(value)proposeSelection(value);}});
+$('selectionDialog').addEventListener('close',()=>{if($('selectionDialog').returnValue==='confirm')addEntity(selectionValue,$('selectionType').value);window.getSelection()?.removeAllRanges();});
+$('addManual').onclick=()=>{if(addEntity($('manualValue').value,$('manualType').value))$('manualValue').value='';};
+$('manualValue').onkeydown=event=>{if(event.key==='Enter')$('addManual').click();};
+$('reviewCheck').onchange=()=>{$('previewBtn').disabled=!$('reviewCheck').checked;};
+$('previewBtn').onclick=pseudonymize;$('backBtn').onclick=()=>setView('work');$('restoreBack').onclick=()=>setView('work');
+$('workspaceNav').onclick=()=>{setView('work');render();};$('restoreNav').onclick=openRestore;$('goRestore').onclick=openRestore;
+$('step1').onclick=()=>setView('work');$('step2').onclick=pseudonymize;$('step3').onclick=openRestore;
+$('emptyImportBtn').onclick=()=>$('fileInput').click();
+$('reanalyzeBtn').onclick=reanalyze;
+$('newDocumentBtn').onclick=()=>{
+  if(busy)return;
+  if(text&&!confirm('Commencer un nouveau document ? Le document actuel et sa table de correspondance seront effacés.'))return;
+  resetDocument();
+  $('fileInput').value='';
+  $('fileInput').click();
+};
+$('fileInput').onchange=async()=>{await importFile($('fileInput').files[0]);$('fileInput').value='';};
+for(const id of ['restoreImportBtn','restoreReplaceBtn']) $(id).onclick=()=>$('restoreFileInput').click();
+$('restoreFileInput').onchange=async()=>{await importRestoreFile($('restoreFileInput').files[0]);$('restoreFileInput').value='';};
+const drop=$('dropzone');for(const type of ['dragenter','dragover'])drop.addEventListener(type,event=>{event.preventDefault();drop.classList.add('dragging');});
+drop.addEventListener('dragleave',()=>drop.classList.remove('dragging'));drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('dragging');importFile(event.dataTransfer.files[0]);});
+const restoreDrop=$('restoreDropzone');
+for(const type of ['dragenter','dragover']) restoreDrop.addEventListener(type,event=>{event.preventDefault();restoreDrop.classList.add('dragging');});
+restoreDrop.addEventListener('dragleave',()=>restoreDrop.classList.remove('dragging'));
+restoreDrop.addEventListener('drop',event=>{event.preventDefault();restoreDrop.classList.remove('dragging');importRestoreFile(event.dataTransfer.files[0]);});
+window.addEventListener('dragover',event=>event.preventDefault());window.addEventListener('drop',event=>event.preventDefault());
+$('copyBtn').onclick=()=>copy($('previewText').textContent);
+$('exportTxt').onclick=()=>download(new Blob([$('previewText').textContent],{type:'text/plain;charset=utf-8'}),'document-pseudonymise.txt');
+$('exportDocx').onclick=async()=>{try{download(await api('/api/docx',{text:$('previewText').textContent}),'document-pseudonymise.docx');}catch(error){toast(error.message,true);}};
+$('copyRestored').onclick=()=>copy(restoredOutput);
+$('downloadRestored').onclick=async()=>{if(!restoredOutput)return;try{download(await api('/api/docx',{text:restoredOutput}),'document-restaure.docx');}catch(error){toast(error.message,true);}};
+function resetDocument() {
+  text=''; filename=''; sourceExtra=false; entities=[]; counter=0; version=0; documentTag=''; mapping.clear();
+  dismissedValues.clear();
+  $('manualValue').value='';
+  invalidate(); setView('work'); render();
+}
+$('clearBtn').onclick=()=>{
+  if(busy)return;
+  if(text&&!confirm('Effacer le document et sa table de correspondance ? Cette action est irréversible.'))return;
+  resetDocument(); toast('Document effacé.');
+};
+window.addEventListener('beforeunload',event=>{if(text){event.preventDefault();event.returnValue='';}});
+(async()=>{
+  render();setView('work');
+  try {
+    await refreshLocalStatus();
+  } catch(error) {toast(error.message,true);}
+})();
+</script></body></html>

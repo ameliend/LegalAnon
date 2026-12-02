@@ -19,6 +19,7 @@ async function localFetch(path,options) {
   catch { throw Error('Le moteur local est injoignable. Redémarrez-le puis réessayez, sans fermer cet onglet.'); }
 }
 async function refreshLocalStatus() {
+  if(typeof LegalAnonStandalone!=='undefined')return;
   if(statusRequest) return statusRequest;
   statusRequest=(async()=>{
     const response=await localFetch('/api/status',{cache:'no-store'});
@@ -32,6 +33,7 @@ async function refreshLocalStatus() {
   try { await statusRequest; } finally { statusRequest=null; }
 }
 async function api(path,body,raw=false) {
+  if(typeof LegalAnonStandalone!=='undefined')return LegalAnonStandalone.api(path,body);
   // A server restart rotates its token; refreshing here preserves the loaded document and mapping.
   await refreshLocalStatus();
   const requestBody=raw?body:JSON.stringify(body);

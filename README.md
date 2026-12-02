@@ -4,6 +4,10 @@ A local web interface to prepare a Word document before using an external AI too
 
 ## Run
 
+For the standalone edition, open **`LegalAnon.html`** directly in a recent browser. This single file includes the interface, styles, JavaScript and detection rules. Word import, pseudonymization, restoration and text-only Word export run in the browser, without Python, a server, external libraries or network requests. Detection uses regex rules, not the spaCy model; names without an explicit cue may require manual selection. Correspondence tables remain in the current tab and are lost when it is closed, reloaded or reset. Word files must be `.docx`; scans need OCR before import. Rebuild the file after source changes with `python3 build_standalone.py`.
+
+For the Python edition with optional spaCy detection:
+
 Double-click `start.command` on macOS, or run:
 
 ```sh
@@ -112,6 +116,8 @@ node tests/reanalyze.cjs
 ```
 
 Browser verification: `node tests/browser.cjs` with a resolvable Playwright package and Chrome installed. If needed, set `LEGALANON_PLAYWRIGHT` to its package path and `LEGALANON_CHROME` to the browser executable. The synthetic Word fixture is in `artifacts/import-test.docx`. The script covers central import, repeated occurrences, manual selection, pseudonymization, Word response import, source-table preservation, restored Word download, exact restoration, unknown placeholders, mobile overflow and clearing. Screenshots and `artifacts/browser-report.json` record the latest run. It uses fictional data only. This does not constitute a full accessibility audit or a detection benchmark on real client files. Export packages were opened and checked for expected source-name/email removal or restoration; native Microsoft Word rendering was not tested.
+
+Standalone integration checks: `node tests/standalone.cjs` with a resolvable `jsdom` test dependency, or set `LEGALANON_JSDOM` to its package path. These checks execute the generated HTML in an emulated DOM, covering compressed Word import, detections, exact restoration through Word export/reimport, manual selection, malformed ZIP rejection, reset and absence of network requests. They do not verify native browser rendering. No DOM test dependency is needed to use `LegalAnon.html`.
 
 ## Product framing
 
